@@ -1,0 +1,16 @@
+{
+  "name": "itemcombo-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for Item Combination game",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --network development",
+    "test": "truffle test"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.8.0"
+  },
+  "devDependencies": {
+    "truffle": "^5.11.5"
+  }
+}

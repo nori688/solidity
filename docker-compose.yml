@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  ganache:
+    image: trufflesuite/ganache-cli:latest
+    container_name: item-combo-ganache
+    ports:
+      - "8545:8545"
+    command: --deterministic --accounts 10 --host 0.0.0.0 --mnemonic "test test test test test test test test test test test junk"
+    networks:
+      - item-combo-network
+
+  mongodb:
+    image: mongo:6.0
+    container_name: item-combo-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: itemcombo
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - item-combo-network
+
+  rust-server:
+    build:
+      context: ./rust-server
+      dockerfile: Dockerfile
+    container_name: item-combo-rust-server
+    ports:
+      - "3030:3030"
+    environment:
+      - DATABASE_URL=mongodb://mongodb:27017/itemcombo
+      - WEB3_PROVIDER=http://ganache:8545
+      - SERVER_PORT=3030
+    networks:
+      - item-combo-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: item-combo-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3030
+    networks:
+      - item-combo-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  item-combo-network:
+    driver: bridge
