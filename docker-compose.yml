@@ -19,6 +19,7 @@ services:
       MONGO_INITDB_DATABASE: itemcombo
     volumes:
       - mongodb_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
     networks:
       - item-combo-network
 

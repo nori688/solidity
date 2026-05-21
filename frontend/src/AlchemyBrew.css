@@ -1,0 +1,293 @@
+.alchemy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 18, 0.82);
+  backdrop-filter: blur(8px);
+  animation: alchemyFadeIn 0.35s ease;
+}
+
+@keyframes alchemyFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.alchemy-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 24px;
+  min-width: 280px;
+}
+
+.alchemy-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  background: radial-gradient(circle, rgba(108, 92, 231, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.is-reveal .alchemy-glow {
+  background: radial-gradient(circle, rgba(253, 203, 110, 0.4) 0%, transparent 70%);
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -40%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -40%) scale(1.15); }
+}
+
+/* Ingredients flying in */
+.alchemy-ingredients {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.alchemy-orb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  min-width: 88px;
+}
+
+.is-brewing .orb-left {
+  animation: orbFlyLeft 1.8s ease-in-out forwards;
+}
+
+.is-brewing .orb-right {
+  animation: orbFlyRight 1.8s ease-in-out forwards;
+}
+
+@keyframes orbFlyLeft {
+  0% { opacity: 0; transform: translateX(-40px) scale(0.8); }
+  25% { opacity: 1; transform: translateX(0) scale(1); }
+  70% { opacity: 1; transform: translateX(24px) scale(0.9); }
+  100% { opacity: 0; transform: translateX(48px) scale(0.4); }
+}
+
+@keyframes orbFlyRight {
+  0% { opacity: 0; transform: translateX(40px) scale(0.8); }
+  25% { opacity: 1; transform: translateX(0) scale(1); }
+  70% { opacity: 1; transform: translateX(-24px) scale(0.9); }
+  100% { opacity: 0; transform: translateX(-48px) scale(0.4); }
+}
+
+.orb-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.orb-label {
+  font-size: 0.75rem;
+  color: #8b95a8;
+  text-align: center;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-plus {
+  font-size: 1.2rem;
+  color: #fd79a8;
+  animation: plusSpin 2s linear infinite;
+}
+
+@keyframes plusSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Cauldron */
+.alchemy-cauldron {
+  position: relative;
+  width: 120px;
+  height: 100px;
+  margin-top: 4px;
+}
+
+.cauldron-rim {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 14px;
+  background: linear-gradient(180deg, #4a5568, #2d3748);
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.cauldron-liquid {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 72px;
+  background: linear-gradient(180deg, #6c5ce7 0%, #a29bfe 40%, #00cec9 100%);
+  border-radius: 0 0 48px 48px;
+  overflow: hidden;
+  z-index: 2;
+  animation: liquidGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes liquidGlow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.25); }
+}
+
+.cauldron-swirl {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.7);
+  z-index: 4;
+  animation: swirl 1.2s linear infinite;
+}
+
+@keyframes swirl {
+  to { transform: rotate(360deg); }
+}
+
+.bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  animation: bubbleRise 1.4s ease-in infinite;
+}
+
+.b1 { width: 8px; height: 8px; left: 20%; bottom: 10%; animation-delay: 0s; }
+.b2 { width: 6px; height: 6px; left: 50%; bottom: 5%; animation-delay: 0.4s; }
+.b3 { width: 10px; height: 10px; left: 70%; bottom: 15%; animation-delay: 0.8s; }
+.b4 { width: 5px; height: 5px; left: 35%; bottom: 20%; animation-delay: 1.1s; }
+
+@keyframes bubbleRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-50px) scale(1); }
+}
+
+.alchemy-status {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #a29bfe;
+  letter-spacing: 0.02em;
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Reveal */
+.alchemy-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: resultAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes resultAppear {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.result-burst {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  background: radial-gradient(circle, rgba(253, 203, 110, 0.25) 0%, transparent 65%);
+  animation: burstExpand 1.2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes burstExpand {
+  from { transform: translate(-50%, -55%) scale(0.3); opacity: 1; }
+  to { transform: translate(-50%, -55%) scale(1.5); opacity: 0; }
+}
+
+.result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 36px;
+  background: linear-gradient(145deg, rgba(30, 36, 54, 0.95), rgba(22, 26, 38, 0.98));
+  border: 2px solid rgba(253, 203, 110, 0.45);
+  border-radius: 20px;
+  box-shadow:
+    0 0 40px rgba(253, 203, 110, 0.2),
+    0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.result-sparkle {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1.5rem;
+  animation: sparkle 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  from { transform: scale(1) rotate(-10deg); }
+  to { transform: scale(1.2) rotate(10deg); }
+}
+
+.result-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+  animation: iconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+
+@keyframes iconPop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.result-title {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fdcb6e;
+}
+
+.result-name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.is-reveal .alchemy-status {
+  color: #55efc4;
+  animation: none;
+}

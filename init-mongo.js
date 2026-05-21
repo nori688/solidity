@@ -1,87 +1,55 @@
-// Initialize MongoDB collections for the item combination game
 db = db.getSiblingDB('itemcombo');
 
-// Create collections
 db.createCollection('items');
 db.createCollection('combinations');
-db.createCollection('users');
-db.createCollection('transactions');
+db.createCollection('inventories');
+db.items.createIndex({ itemId: 1 }, { unique: true });
 
-// Create indexes for better performance
-db.items.createIndex({ "tokenId": 1 }, { unique: true });
-db.items.createIndex({ "owner": 1 });
-db.combinations.createIndex({ "input1": 1, "input2": 1 });
-db.users.createIndex({ "address": 1 }, { unique: true });
-db.transactions.createIndex({ "txHash": 1 }, { unique: true });
-db.transactions.createIndex({ "user": 1 });
+const items = [
+  { tokenId: 1, itemId: 1, name: 'Огонь', imageUrl: '🔥', mintable: true },
+  { tokenId: 2, itemId: 2, name: 'Вода', imageUrl: '💧', mintable: true },
+  { tokenId: 3, itemId: 3, name: 'Земля', imageUrl: '🌍', mintable: true },
+  { tokenId: 4, itemId: 4, name: 'Воздух', imageUrl: '💨', mintable: true },
+  { tokenId: 5, itemId: 5, name: 'Молния', imageUrl: '⚡', mintable: true },
+  { tokenId: 6, itemId: 6, name: 'Лёд', imageUrl: '❄️', mintable: true },
+  { tokenId: 7, itemId: 7, name: 'Свет', imageUrl: '✨', mintable: true },
+  { tokenId: 8, itemId: 8, name: 'Тьма', imageUrl: '🌙', mintable: true },
+  { tokenId: 9, itemId: 9, name: 'Пар', imageUrl: '♨️', mintable: false },
+  { tokenId: 10, itemId: 10, name: 'Лава', imageUrl: '🌋', mintable: false },
+  { tokenId: 11, itemId: 11, name: 'Грязь', imageUrl: '🟤', mintable: false },
+  { tokenId: 12, itemId: 12, name: 'Пыль', imageUrl: '🌫️', mintable: false },
+  { tokenId: 13, itemId: 13, name: 'Буря', imageUrl: '🌪️', mintable: false },
+  { tokenId: 14, itemId: 14, name: 'Град', imageUrl: '🧊', mintable: false },
+  { tokenId: 15, itemId: 15, name: 'Кристалл', imageUrl: '💎', mintable: false },
+  { tokenId: 16, itemId: 16, name: 'Сумерки', imageUrl: '🌆', mintable: false },
+  { tokenId: 17, itemId: 17, name: 'Искра', imageUrl: '💥', mintable: false },
+  { tokenId: 18, itemId: 18, name: 'Туман', imageUrl: '🌁', mintable: false },
+  { tokenId: 19, itemId: 19, name: 'Облако', imageUrl: '☁️', mintable: false },
+  { tokenId: 20, itemId: 20, name: 'Магма', imageUrl: '🔶', mintable: false },
+];
 
-// Insert initial items
-db.items.insertMany([
-  {
-    tokenId: 1,
-    name: "Fire",
-    description: "Basic fire element",
-    image: "🔥",
-    rarity: "common",
-    owner: "0x0000000000000000000000000000000000000000",
-    minted: false,
-    createdAt: new Date()
-  },
-  {
-    tokenId: 2,
-    name: "Water",
-    description: "Basic water element",
-    image: "💧",
-    rarity: "common",
-    owner: "0x0000000000000000000000000000000000000000",
-    minted: false,
-    createdAt: new Date()
-  },
-  {
-    tokenId: 3,
-    name: "Earth",
-    description: "Basic earth element",
-    image: "🌍",
-    rarity: "common",
-    owner: "0x0000000000000000000000000000000000000000",
-    minted: false,
-    createdAt: new Date()
-  },
-  {
-    tokenId: 4,
-    name: "Air",
-    description: "Basic air element",
-    image: "💨",
-    rarity: "common",
-    owner: "0x0000000000000000000000000000000000000000",
-    minted: false,
-    createdAt: new Date()
-  }
-]);
+items.forEach((item) => {
+  db.items.updateOne({ itemId: item.itemId }, { $set: item }, { upsert: true });
+});
 
-// Insert initial combinations
+db.combinations.deleteMany({});
 db.combinations.insertMany([
-  {
-    input1: 1, // Fire
-    input2: 2, // Water
-    output: 5, // Steam
-    gasCost: 1000,
-    createdAt: new Date()
-  },
-  {
-    input1: 1, // Fire
-    input2: 3, // Earth
-    output: 6, // Lava
-    gasCost: 1500,
-    createdAt: new Date()
-  },
-  {
-    input1: 2, // Water
-    input2: 3, // Earth
-    output: 7, // Mud
-    gasCost: 800,
-    createdAt: new Date()
-  }
+  { itemA: 1, itemB: 2, result: 9, resultName: 'Пар' },
+  { itemA: 1, itemB: 3, result: 10, resultName: 'Лава' },
+  { itemA: 2, itemB: 3, result: 11, resultName: 'Грязь' },
+  { itemA: 3, itemB: 4, result: 12, resultName: 'Пыль' },
+  { itemA: 4, itemB: 5, result: 13, resultName: 'Буря' },
+  { itemA: 2, itemB: 6, result: 14, resultName: 'Град' },
+  { itemA: 6, itemB: 7, result: 15, resultName: 'Кристалл' },
+  { itemA: 7, itemB: 8, result: 16, resultName: 'Сумерки' },
+  { itemA: 1, itemB: 5, result: 17, resultName: 'Искра' },
+  { itemA: 2, itemB: 4, result: 18, resultName: 'Туман' },
+  { itemA: 1, itemB: 6, result: 14, resultName: 'Град' },
+  { itemA: 3, itemB: 5, result: 13, resultName: 'Буря' },
+  { itemA: 9, itemB: 4, result: 19, resultName: 'Облако' },
+  { itemA: 10, itemB: 6, result: 20, resultName: 'Магма' },
+  { itemA: 9, itemB: 2, result: 18, resultName: 'Туман' },
+  { itemA: 11, itemB: 7, result: 15, resultName: 'Кристалл' },
 ]);
 
-print("MongoDB initialized with item combination game data");
+print('MongoDB initialized for itemcombo');
